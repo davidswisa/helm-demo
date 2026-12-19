@@ -1,0 +1,14 @@
+# Production environment overrides (merged on top of hello-nginx/values.yaml)
+replicaCount: 3
+
+service:
+  type: NodePort
+  port: 80
+
+ingress:
+  enabled: true
+  host: prod.hello-nginx.local
+
+page:
+  title: "Hello Nginx [PROD]"
+  message: "Running in Production mode (3 high-availability replicas)."
