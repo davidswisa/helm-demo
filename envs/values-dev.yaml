@@ -1,0 +1,6 @@
+# Development environment overrides (merged on top of hello-nginx/values.yaml)
+replicaCount: 1
+
+page:
+  title: "Hello Nginx [DEV]"
+  message: "Running in Development mode (1 replica, ClusterIP)."
