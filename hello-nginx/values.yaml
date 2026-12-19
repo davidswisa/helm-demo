@@ -1,0 +1,22 @@
+replicaCount: 1
+
+image:
+  repository: nginx
+  tag: "1.27.0-alpine"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  host: hello-nginx.local
+  path: /
+  pathType: Prefix
+
+page:
+  title: "Hello from Helm!"
+  message: "Welcome to your first custom Helm chart."
