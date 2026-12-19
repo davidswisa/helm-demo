@@ -1,0 +1,14 @@
+Thank you for installing {{ .Chart.Name }} (release: {{ .Release.Name }})!
+{{- if .Values.ingress.enabled }}
+
+Ingress is enabled! Access your application at:
+
+  http://{{ .Values.ingress.host }}{{ .Values.ingress.path }}
+{{- else }}
+
+To access your web page locally, forward the Service port:
+
+  kubectl port-forward --namespace {{ .Release.Namespace }} svc/{{ .Release.Name }}-{{ .Chart.Name }} 8080:{{ .Values.service.port }}
+
+Then open: http://localhost:8080
+{{- end }}
